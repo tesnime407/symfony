@@ -1,0 +1,31 @@
+{% extends 'back_office/base.html.twig' %}
+
+{% block title %}Admin - Participation #{{ participation.id }}{% endblock %}
+{% block page_title %}Participation #{{ participation.id }}{% endblock %}
+
+{% block header_actions %}
+    <a href="{{ path('back_participation_index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="lucide-arrow-left" style="font-size:14px"></i> Retour
+    </a>
+    <a href="{{ path('back_participation_edit', {id: participation.id}) }}" class="btn btn-primary btn-sm">
+        <i class="lucide-pencil" style="font-size:14px"></i> Modifier
+    </a>
+{% endblock %}
+
+{% block body %}
+    <div class="detail-card">
+        <div class="detail-row">
+            <div class="detail-label">ID</div>
+            <div class="detail-value">{{ participation.id }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Joueur</div>
+            <div class="detail-value">{{ participation.joueur|default('-') }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Entrainement</div>
+            <div class="detail-value">{{ participation.entrainement|default('-') }}</div>
+        </div>
+       
+    </div>
+{% endblock %}

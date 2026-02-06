@@ -1,0 +1,33 @@
+{% extends 'back_office/base.html.twig' %}
+
+{% block title %}Admin - Modifier Entrainement{% endblock %}
+{% block page_title %}Modifier Entrainement #{{ entrainement.id }}{% endblock %}
+
+{% block header_actions %}
+    <a href="{{ path('back_entrainement_index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="lucide-arrow-left" style="font-size:14px"></i> Retour
+    </a>
+{% endblock %}
+
+{% block body %}
+    <div class="form-card">
+        {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+            {% for field in form %}
+                {% if field.vars.name != '_token' %}
+                <div class="mb-3">
+                    {{ form_label(field) }}
+                    {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(field) }}
+                </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="d-flex gap-3 mt-4">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a href="{{ path('back_entrainement_index') }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

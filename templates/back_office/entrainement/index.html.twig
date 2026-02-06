@@ -1,0 +1,45 @@
+{% extends 'back_office/base.html.twig' %}
+
+{% block title %}Admin - Entrainement{% endblock %}
+{% block page_title %}Entrainement{% endblock %}
+
+{% block header_actions %}
+    <a href="{{ path('back_entrainement_new') }}" class="btn btn-primary btn-sm">
+        <i class="lucide-plus" style="font-size:14px"></i> Ajouter
+    </a>
+{% endblock %}
+
+{% block body %}
+    <div class="data-table">
+        <div class="data-table-header">
+            <h3>Liste des entrainements</h3>
+            <span class="text-muted" style="font-size:13px">{{ entrainements|length }} entrainement(s)</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Horaire</th>
+                    <th>Type</th>
+                    <th>Intensite</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+{% for entrainement in entrainements %}
+    <tr>
+        <td>{{ entrainement.id }}</td>
+        <td>{{ entrainement.dateEntrainement ? entrainement.dateEntrainement|date('d/m/Y') : '-' }}</td>
+        <td>{{ entrainement.heureDebut ? entrainement.heureDebut|date('H:i') : '-' }}</td>
+        <td>{{ entrainement.heureFin ? entrainement.heureFin|date('H:i') : '-' }}</td>
+        <td>{{ entrainement.type|default('-') }}</td>
+        <td>{{ entrainement.objectif|default('-') }}</td>
+        <td>{{ entrainement.lieu|default('-') }}</td>
+    </tr>
+{% endfor %}
+</tbody>
+
+        </table>
+    </div>
+{% endblock %}

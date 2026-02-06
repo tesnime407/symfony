@@ -1,0 +1,48 @@
+{% extends 'back_office/base.html.twig' %}
+
+{% block title %}Admin - Performance #{{ performance.id }}{% endblock %}
+{% block page_title %}Performance #{{ performance.id }}{% endblock %}
+
+{% block header_actions %}
+    <a href="{{ path('back_performance_index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="lucide-arrow-left" style="font-size:14px"></i> Retour
+    </a>
+    <a href="{{ path('back_performance_edit', {id: performance.id}) }}" class="btn btn-primary btn-sm">
+        <i class="lucide-pencil" style="font-size:14px"></i> Modifier
+    </a>
+{% endblock %}
+
+{% block body %}
+    <div class="detail-card">
+        <div class="detail-row">
+            <div class="detail-label">ID</div>
+            <div class="detail-value">{{ performance.id }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Joueur</div>
+            <div class="detail-value">{{ performance.joueur|default('-') }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Score</div>
+            <div class="detail-value"><strong>{{ performance.score|default('-') }}</strong></div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Niveau</div>
+            <div class="detail-value">
+                {% if performance.niveau == 'Excellent' %}
+                    <span class="badge-success">{{ performance.niveau }}</span>
+                {% elseif performance.niveau == 'Moyen' %}
+                    <span class="badge-warning">{{ performance.niveau }}</span>
+                {% elseif performance.niveau == 'Faible' %}
+                    <span class="badge-danger">{{ performance.niveau }}</span>
+                {% else %}
+                    <span class="badge-info">{{ performance.niveau|default('N/A') }}</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Date</div>
+            <div class="detail-value">{{ performance.date ? performance.date|date('d/m/Y') : '-' }}</div>
+        </div>
+    </div>
+{% endblock %}

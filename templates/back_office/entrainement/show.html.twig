@@ -1,0 +1,46 @@
+{% extends 'back_office/base.html.twig' %}
+
+{% block title %}Admin - Entrainement #{{ entrainement.id }}{% endblock %}
+{% block page_title %}Entrainement #{{ entrainement.id }}{% endblock %}
+
+{% block header_actions %}
+    <a href="{{ path('back_entrainement_index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="lucide-arrow-left" style="font-size:14px"></i> Retour
+    </a>
+    <a href="{{ path('back_entrainement_edit', {id: entrainement.id}) }}" class="btn btn-primary btn-sm">
+        <i class="lucide-pencil" style="font-size:14px"></i> Modifier
+    </a>
+{% endblock %}
+
+{% block body %}
+    <div class="detail-card">
+        <div class="detail-row">
+            <div class="detail-label">ID</div>
+            <div class="detail-value">{{ entrainement.id }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Date</div>
+            <div class="detail-value">{{ entrainement.date ? entrainement.date|date('d/m/Y') : '-' }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Horaire</div>
+            <div class="detail-value">{{ entrainement.horaire|default('-') }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Type</div>
+            <div class="detail-value">{{ entrainement.type|default('-') }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Intensite</div>
+            <div class="detail-value">
+                {% if entrainement.intensite == 'Haute' %}
+                    <span class="badge-danger">{{ entrainement.intensite }}</span>
+                {% elseif entrainement.intensite == 'Moyenne' %}
+                    <span class="badge-warning">{{ entrainement.intensite }}</span>
+                {% else %}
+                    <span class="badge-success">{{ entrainement.intensite|default('N/A') }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

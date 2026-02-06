@@ -1,0 +1,52 @@
+{% extends 'back_office/base.html.twig' %}
+
+{% block title %}Admin - Participation{% endblock %}
+{% block page_title %}Participation{% endblock %}
+
+{% block header_actions %}
+    <a href="{{ path('back_participation_new') }}" class="btn btn-primary btn-sm">
+        <i class="lucide-plus" style="font-size:14px"></i> Ajouter
+    </a>
+{% endblock %}
+
+{% block body %}
+    <div class="data-table">
+        <div class="data-table-header">
+            <h3>Liste des participations</h3>
+            <span class="text-muted" style="font-size:13px">{{ participations|length }} participation(s)</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Joueur</th>
+                    <th>Entrainement</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for participation in participations %}
+                <tr>
+                    <td>{{ participation.id }}</td>
+                    <td>{{ participation.joueur ? participation.joueur.id : '-' }}</td>
+                    <td>{{ participation.entrainement|default('-') }}</td>
+                    
+                    <td>
+                        <a href="{{ path('back_participation_show', {id: participation.id}) }}" class="btn btn-sm btn-outline-info">Voir</a>
+                        <a href="{{ path('back_participation_edit', {id: participation.id}) }}" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                        <form method="post" action="{{ path('back_participation_delete', {id: participation.id}) }}" style="display:inline" onsubmit="return confirm('Confirmer la suppression ?')">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ participation.id) }}">
+                            <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted" style="padding:40px">Aucune participation pour le moment.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

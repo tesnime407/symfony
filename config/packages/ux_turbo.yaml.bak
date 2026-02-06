@@ -1,0 +1,3 @@
+ux_turbo:
+    # Disable broadcasting via Mercure
+    default_broadcaster: null

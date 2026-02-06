@@ -1,0 +1,64 @@
+{% extends 'back_office/base.html.twig' %}
+
+{% block title %}Admin - Performance{% endblock %}
+{% block page_title %}Performance{% endblock %}
+
+{% block header_actions %}
+    <a href="{{ path('back_performance_new') }}" class="btn btn-primary btn-sm">
+        <i class="lucide-plus" style="font-size:14px"></i> Ajouter
+    </a>
+{% endblock %}
+
+{% block body %}
+    <div class="data-table">
+        <div class="data-table-header">
+            <h3>Liste des performances</h3>
+            <span class="text-muted" style="font-size:13px">{{ performances|length }} performance(s)</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Joueur</th>
+                    <th>Score</th>
+                    <th>Niveau</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for performance in performances %}
+                <tr>
+                    <td>{{ performance.id }}</td>
+                    <td>{{ performance.joueur|default('-') }}</td>
+                    <td><strong>{{ performance.score|default('-') }}</strong></td>
+                    <td>
+                        {% if performance.niveau == 'Excellent' %}
+                            <span class="badge-success">{{ performance.niveau }}</span>
+                        {% elseif performance.niveau == 'Moyen' %}
+                            <span class="badge-warning">{{ performance.niveau }}</span>
+                        {% elseif performance.niveau == 'Faible' %}
+                            <span class="badge-danger">{{ performance.niveau }}</span>
+                        {% else %}
+                            <span class="badge-info">{{ performance.niveau|default('N/A') }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ performance.date ? performance.date|date('d/m/Y') : '-' }}</td>
+                    <td>
+                        <a href="{{ path('back_performance_show', {id: performance.id}) }}" class="btn btn-sm btn-outline-info">Voir</a>
+                        <a href="{{ path('back_performance_edit', {id: performance.id}) }}" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                        <form method="post" action="{{ path('back_performance_delete', {id: performance.id}) }}" style="display:inline" onsubmit="return confirm('Confirmer la suppression ?')">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ performance.id) }}">
+                            <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted" style="padding:40px">Aucune performance pour le moment.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
